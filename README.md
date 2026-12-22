@@ -45,3 +45,7 @@ same techniques, so a high score shows what a script did, not why.
 - `document.open()` after load can cut reporting for that frame.
 - Script attribution stops at 300 calls per API per frame; later calls are
   credited to the last script identified.
+
+## License
+
+MIT, see `LICENSE`.
