@@ -5,7 +5,7 @@ It only observes: pages still get real values, and nothing leaves the browser.
 
 ## Install
 
-Chrome, Edge, Brave (121+): open `chrome://extensions`, turn on Developer mode,
+Chrome, Edge, Brave (123+): open `chrome://extensions`, turn on Developer mode,
 choose **Load unpacked**, and pick this folder.
 
 Firefox (128+): open `about:debugging#/runtime/this-firefox`, choose
@@ -35,6 +35,7 @@ same techniques, so a high score shows what a script did, not why.
 - `background.js`: per-tab state in `storage.session` (memory only), and the badge
 - `score.js`: scoring rules
 - `popup.*`: the report
+- `test/`: unit tests, run with `node --test` (no dependencies)
 
 ## Limits
 

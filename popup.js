@@ -43,17 +43,19 @@ function render(tab) {
 
   for (const r of rows) {
     const o = origin(r.script, tab.host);
+    // No url means the page's nav message never arrived, so its host is unknown.
+    const where = !tab.url ? '' : o.same ? ', same site' : ', other host';
     const d = el('details', r.level);
     d.dataset.script = r.script;
     d.open = open.has(r.script);
     const sum = el('summary'), main = el('div');
     main.append(el('div', 'name', o.name),
-      el('div', 'why', `${LABEL[r.level]}, ${o.same ? 'same site' : 'other host'}`));
+      el('div', 'why', LABEL[r.level] + where));
     sum.append(el('div', 'score', r.score), main);
     const body = el('div', 'body'), ul = el('ul'), table = el('table');
     for (const t of r.techniques) {
       const li = el('li');
-      li.append(el('strong', '', t.name), `: ${t.why} (+${t.points})`);
+      li.append(el('strong', '', t.name), `: ${t.why}${t.points ? ` (+${t.points})` : ''}`);
       ul.append(li);
     }
     for (const [api, h] of Object.entries(r.apis).sort((a, b) => b[1].n - a[1].n)) {
@@ -74,6 +76,7 @@ $('export').onclick = () => {
   a.href = URL.createObjectURL(blob);
   a.download = `fp-sniffer-${(current.host || 'page').replace(/[^\w.-]/g, '_')}.json`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 
 (async () => {

@@ -3,16 +3,17 @@
   "name": "FP Sniffer",
   "version": "0.1.0",
   "description": "Shows which scripts fingerprint your browser, and how. Everything stays local.",
-  "minimum_chrome_version": "121",
+  "minimum_chrome_version": "123",
   "browser_specific_settings": {
     "gecko": { "id": "fp-sniffer@localhost", "strict_min_version": "128.0" }
   },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "permissions": ["storage"],
   "background": {
     "service_worker": "background.js",
     "scripts": ["score.js", "background.js"]
   },
-  "action": { "default_popup": "popup.html", "default_title": "FP Sniffer" },
+  "action": { "default_popup": "popup.html", "default_title": "FP Sniffer", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
   "content_scripts": [
     {
       "matches": ["<all_urls>"], "js": ["bridge.js"], "run_at": "document_start",
