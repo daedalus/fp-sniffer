@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>FP Sniffer</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#191b1d);--fg:light-dark(#1c1e21,#e8e8e6);--dim:light-dark(#5d636b,#a0a6ad);--line:light-dark(#dddeda,#34383c);--likely:light-dark(#b3261e,#ff8a80);--suspicious:light-dark(#8a5a00,#f2bd5c);--low:var(--dim)}
+*{box-sizing:border-box}
+body{margin:0;width:440px;max-height:590px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px/1.45 system-ui,sans-serif}
+main{overflow-y:auto;min-height:0}
+header{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:16px;line-height:1.3}
+#host,.why,.empty,footer{color:var(--dim)}
+#host{overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--line);padding:0 16px}
+summary{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:11px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.score{font-size:20px;font-weight:650;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}
+.likely .score{color:var(--likely)}.suspicious .score{color:var(--suspicious)}.low .score{color:var(--low)}
+.name{font-weight:600;overflow-wrap:anywhere}
+.body{padding:0 0 12px 46px}
+.url{overflow-wrap:anywhere;color:var(--dim);margin:0 0 8px}
+ul{margin:0 0 8px;padding:0;list-style:none}
+table{border-collapse:collapse;width:100%;font:12px/1.6 ui-monospace,monospace}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:20px 16px;margin:0}
+footer{display:flex;align-items:center;gap:8px;padding:10px 16px}
+footer span{flex:1}
+button{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);border-radius:5px;padding:4px 10px;cursor:pointer}
+</style>
+<header><h1 id="verdict">Loading</h1><div id="host"></div></header>
+<main id="list"></main>
+<footer><span>Data stays in this browser.</span><button id="export">Export JSON</button></footer>
+<script src="score.js"></script><script src="popup.js"></script></html>
