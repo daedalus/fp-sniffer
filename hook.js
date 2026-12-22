@@ -3,7 +3,7 @@
 // returns the genuine value: this observes, it does not block or spoof.
 (() => {
   'use strict';
-  const apply = Reflect.apply;
+  const { apply, defineProperty: setProp, deleteProperty: delProp } = Reflect;  // these don't throw on failure
   const { getOwnPropertyDescriptor: gopd, defineProperty } = Object;
   const dispatch = EventTarget.prototype.dispatchEvent;
   const CE = CustomEvent, Err = Error, later = setTimeout, stringify = JSON.stringify;
@@ -24,12 +24,20 @@
   let pending = new Map();      // script \n api -> hit
   let scheduled = false;
 
-  const FRAME = /((?:https?|file|blob:https?):\/\/.+?)(?: line \d+ > .*?)?:\d+(?::\d+)?\)?$/;
+  // The location ends the line, or, for Chrome eval frames, is followed by
+  // "), <anonymous>:1:1)": credit the script that called eval.
+  const FRAME = /((?:https?|file|blob:https?):\/\/.+?)(?: line \d+ > .*?)?:\d+(?::\d+)?(?:\)?$|\)+, )/;
   function caller() {
-    const old = Err.stackTraceLimit;
-    Err.stackTraceLimit = 25;
-    const stack = new Err().stack || '';
-    Err.stackTraceLimit = old;
+    // Restore the exact descriptor, or its absence (Firefox has none), so the
+    // page can't see that the limit was touched.
+    const old = gopd(Err, 'stackTraceLimit');
+    setProp(Err, 'stackTraceLimit', { value: 25, writable: true, enumerable: true, configurable: true });
+    let stack;
+    try { stack = new Err().stack || ''; }
+    finally {
+      if (old) setProp(Err, 'stackTraceLimit', old);
+      else delProp(Err, 'stackTraceLimit');
+    }
     for (const line of stack.split('\n')) {
       if (line.includes('-extension://')) continue;
       const m = FRAME.exec(line);
