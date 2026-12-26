@@ -1,5 +1,7 @@
 # FP Sniffer
 
+I, Darío Clavijo can only take credit for prompting several LLMs to make this piece of work.
+
 Shows which scripts on a page are fingerprinting your browser, and how.
 It only observes: pages still get real values, and nothing leaves the browser.
 
